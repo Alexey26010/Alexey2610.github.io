@@ -24,11 +24,26 @@ header {
 .logo {
   font-weight: 700;
   font-size: 40px;
-  color: #151D27;
+  color: white;
 }
-
 .logo span {
   color: white;
+  letter-spacing: 0;
+  padding: .25em 0 .325em;
+  margin: 0 auto;
+  text-shadow: 0 0 80px rgba(255, 255, 255, 0.5);
+  background: url(animated-text-fill.png) repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-animation: aitf 80s linear infinite;
+  -webkit-transform: translate3d(0,0,0);
+  -webkit-backface-visibility: hidden;
+}
+
+@-webkit-keyframes aitf {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
 .card-btn {
@@ -175,11 +190,12 @@ header {
   font-weight: bold;
   font-size: 15px;
   margin: 0 0 5px 0;
+  color: white;
 }
 
 .card p {
   font-size: 11px;
-  color: #263142;
+  color: #E8E8E8;
   margin: 0;
 }
 
@@ -194,7 +210,7 @@ header {
 .card-bottom h2 {
   font-weight: bold;
   font-size: 15px;
-  color: #3C4655;
+  color: #FFFFFF;
   margin: 0;
   white-space: nowrap;
 }
@@ -242,6 +258,12 @@ footer {
   z-index: 9999;
   padding: 10px;
   box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.card-overlay.open {
+  opacity: 1;
 }
 
 .shop-cart {
@@ -275,6 +297,7 @@ footer {
 .shop-cart p {
   font-size: 12px;
   font-weight: 500;
+  color: white;
   white-space: nowrap;
 }
 
@@ -282,6 +305,7 @@ footer {
   font-size: 16px;
   font-weight: 600;
   text-align: right;
+  color: white;
 }
 
 .cart-items-list {
@@ -320,6 +344,21 @@ footer {
 
 .card-btn:hover .cart-count {
   color: #AAC2E6
+}
+
+.overlay-perspective {
+  perspective: 600px;
+}
+
+.overlay-perspective .shop-cart {
+  transform: translateZ(-300px) rotateX(30deg) scale(0.8);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease-in-out;
+}
+
+.overlay-perspective.open .shop-cart {
+  transform: translateZ(0) rotateX(0deg) scale(1);
+  opacity: 1;
 }
 
 @media (max-width: 768px) {
@@ -381,6 +420,7 @@ footer {
     gap: 15px;
   }
 }
+
 @media (max-width: 480px) {
   header {
     padding: 15px;
@@ -463,6 +503,7 @@ footer {
     padding: 15px;
   }
 }
+
 @media (max-width: 360px) {
   .logo {
     font-size: 22px;
